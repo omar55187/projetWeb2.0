@@ -1,14 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">    
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Doctor List</title>
+        <title>Liste des médecins</title>
     </head>
     <body>
-        <h1>Doctor List</h1>
-        {{ doctors }}
+        <h1>Liste des médecins</h1>
+        <form action="{% url 'doctor_create' %}" method="get">
+            <button type="submit">Ajouter un médecin</button>
+        </form>
+       <table border="1">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Spécialité</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doctor in doctors %}
+                <tr>
+                    <td>{{ doctor.first_name }} {{ doctor.last_name }}</td>
+                    <td>
+                        {% for speciality in doctor.speciality.all %}
+                            {{ speciality.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            —
+                        {% endfor %}
+                    </td>
+                    <td>{{ doctor.email }}</td>
+                    <td>{{ doctor.phone }}</td>
+                    <td><a href="{% url 'doctor_detail' doctor.id %}">Voir détails</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </body>
-   
-
 </html>
